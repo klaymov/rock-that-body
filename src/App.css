@@ -1,0 +1,301 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.app {
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Outfit', sans-serif;
+}
+
+/* ===== Background glow ===== */
+.bg-glow {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.3s ease, background 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== Scanline overlay ===== */
+.scanline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.015) 2px,
+      rgba(255, 255, 255, 0.015) 4px);
+}
+
+/* ===== Intro screen ===== */
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  z-index: 5;
+  position: relative;
+}
+
+.intro-icon {
+  font-size: 64px;
+  animation: float 2s ease-in-out infinite;
+}
+
+.intro-title {
+  font-size: clamp(2rem, 6vw, 5rem);
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ff006e, #8338ec, #00f5d4, #ffbe0b);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 3s ease infinite;
+}
+
+.intro-sub {
+  font-size: clamp(0.9rem, 2vw, 1.3rem);
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+.pulse-ring {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  animation: pulseRing 2s ease-out infinite;
+}
+
+/* ===== Main Word ===== */
+.word-container {
+  z-index: 5;
+  position: relative;
+  animation: wordPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.word {
+  font-size: clamp(3rem, 12vw, 10rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-block;
+  filter: blur(0px);
+  animation: wordReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ===== Waiting equalizer ===== */
+.waiting {
+  z-index: 5;
+}
+
+.equalizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 60px;
+}
+
+.eq-bar {
+  width: 8px;
+  background: linear-gradient(to top, #ff006e, #8338ec);
+  border-radius: 4px;
+  animation: eqBounce 0.6s ease-in-out infinite alternate;
+}
+
+/* ===== Outro (after lyrics end) ===== */
+.outro {
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.fade-in {
+  animation: fadeIn 1s ease forwards;
+}
+
+.equalizer-big {
+  height: 160px;
+  gap: 10px;
+}
+
+.eq-bar-big {
+  width: 14px;
+  border-radius: 7px;
+  animation: eqBounceBig 0.5s ease-in-out infinite alternate;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.outro-text {
+  font-size: 2rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.5em;
+  animation: float 2s ease-in-out infinite;
+}
+
+/* ===== Particles ===== */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 6;
+  animation: particleFly 0.6s ease-out forwards;
+  opacity: 1;
+}
+
+/* ===== Keyframes ===== */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+@keyframes wordPop {
+  0% {
+    transform: scale(0.6) translateY(12px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes wordReveal {
+  0% {
+    filter: blur(12px);
+    opacity: 0;
+    transform: scale(1.15);
+  }
+
+  50% {
+    filter: blur(3px);
+    opacity: 0.7;
+  }
+
+  100% {
+    filter: blur(0px);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes eqBounce {
+  0% {
+    height: 8px;
+  }
+
+  100% {
+    height: 50px;
+  }
+}
+
+@keyframes particleFly {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(calc(cos(var(--angle)) * var(--speed)),
+        calc(sin(var(--angle)) * var(--speed))) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes eqBounceBig {
+  0% {
+    height: 12px;
+  }
+
+  100% {
+    height: 140px;
+  }
+}
